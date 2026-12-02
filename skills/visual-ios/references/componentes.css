@@ -1,0 +1,114 @@
+/* visual-ios — componentes em CSS puro (use junto com tokens.css). Prefixo "ios-" para não colidir. */
+
+.press { transition: transform .15s ease, opacity .15s ease; }
+.press:active { transform: scale(.96); opacity: .85; }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Página */
+.ios-page { max-width: 1600px; margin: 0 auto; padding: 16px 16px 128px; }
+@media (min-width: 768px) { .ios-page { padding: 32px 32px 40px; } }
+
+/* Título grande */
+.ios-large-title { font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 20px; }
+@media (min-width: 768px) { .ios-large-title { font-size: 28px; } }
+.ios-compact-bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: center; align-items: flex-end;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 12px; font-size: 17px; font-weight: 600;
+  border-radius: 0; border-width: 0 0 1px; box-shadow: none; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.ios-compact-bar[data-visible="true"] { opacity: 1; }
+@media (min-width: 768px) { .ios-compact-bar { display: none; } }
+
+/* Cartão */
+.ios-card { background: var(--surface); border-radius: var(--radius-card); padding: 16px; }
+.ios-card + .ios-card { margin-top: 12px; }
+.ios-caption { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0; }
+.ios-big-number { font-family: var(--font-rounded); font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 0; }
+.ios-hint { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+
+/* Botões */
+.ios-btn { border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+.ios-btn:disabled { opacity: .4; cursor: default; }
+.ios-btn--primary { background: var(--accent-fill); color: var(--accent-ink); }
+.ios-btn--tinted { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.ios-btn--destructive { background: transparent; color: var(--bad); }
+.ios-icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--fill); color: var(--accent); cursor: pointer; }
+
+/* Campo */
+.ios-field { box-sizing: border-box; width: 100%; border: 0; border-radius: var(--radius-field); background: var(--fill); padding: 12px 16px; color: var(--ink); outline: none; font: inherit; font-size: 16px; }
+.ios-field::placeholder { color: var(--muted); }
+.ios-field:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }
+.ios-label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 6px 4px; }
+
+/* Seletor segmentado */
+.ios-segmented { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--fill); }
+.ios-segmented > * { border: 0; background: transparent; color: var(--ink); border-radius: 999px; padding: 6px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; }
+.ios-segmented > [aria-selected="true"] { background: var(--selected); font-weight: 600; box-shadow: 0 3px 8px rgb(0 0 0 / .12), 0 1px 1px rgb(0 0 0 / .04); }
+
+/* Lista agrupada (estilo Ajustes) */
+.ios-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--radius-card); overflow: hidden; }
+.ios-list a, .ios-list button { box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding-left: 16px; width: 100%; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; text-align: left; cursor: pointer; }
+.ios-list a:active, .ios-list button:active { background: var(--fill); }
+.ios-list__icon { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; color: #fff; }
+.ios-list__row { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding-right: 16px; border-bottom: 1px solid var(--line); font-size: 17px; }
+.ios-list li:last-child .ios-list__row { border-bottom: 0; }
+
+/* Etiqueta */
+.ios-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; background: var(--fill); color: var(--ink-2); }
+.ios-badge--good { background: var(--good-bg); color: var(--good); }
+.ios-badge--warn { background: var(--warn-bg); color: var(--warn); }
+.ios-badge--bad { background: var(--bad-bg); color: var(--bad); }
+
+/* Barra de progresso */
+.ios-progress { height: 6px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.ios-progress > div { height: 100%; border-radius: 999px; background: var(--accent-fill); }
+
+/* Sheet (sobe de baixo no celular, janela no computador) */
+.ios-sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .35); animation: fade-in .2s ease; }
+.ios-sheet {
+  position: fixed; z-index: 51; left: 8px; right: 8px; bottom: 8px; max-height: 88dvh; overflow-y: auto;
+  background: var(--surface); border-radius: var(--radius-sheet); padding-bottom: max(16px, env(safe-area-inset-bottom));
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / .25); animation: sheet-in .35s var(--ease-sheet);
+}
+@media (min-width: 768px) {
+  .ios-sheet { left: 50%; right: auto; top: 50%; bottom: auto; width: 440px; transform: translate(-50%, -50%); border-radius: 24px; animation: fade-in .2s ease; padding-bottom: 16px; }
+}
+.ios-sheet__grabber { width: 36px; height: 5px; margin: 8px auto 0; border-radius: 999px; background: color-mix(in srgb, var(--muted) 40%, transparent); }
+@media (min-width: 768px) { .ios-sheet__grabber { display: none; } }
+.ios-sheet__header { position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 16px; background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ios-sheet__header h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.ios-sheet__cancel { justify-self: start; border: 0; background: none; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; }
+.ios-sheet__action { justify-self: end; }
+.ios-sheet__body { padding: 0 16px; }
+
+/* Navegação: barra de abas flutuante (celular) */
+.ios-tabbar-wrap { position: fixed; left: 16px; right: 16px; bottom: max(12px, calc(env(safe-area-inset-bottom) - 8px)); z-index: 20; display: flex; align-items: center; gap: 12px; }
+@media (min-width: 768px) { .ios-tabbar-wrap { display: none; } }
+.ios-tabbar { display: flex; flex: 1; align-items: center; padding: 4px; border-radius: 999px; }
+.ios-tabbar a { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 999px; font-size: 10px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.ios-tabbar a[aria-current="page"] { background: var(--fill); color: var(--accent); }
+.ios-fab { display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border-radius: 999px; background: var(--accent-fill); color: var(--accent-ink); box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-fill) 35%, transparent); }
+
+/* Navegação: barra lateral de vidro (computador) */
+.ios-sidebar { display: none; }
+@media (min-width: 768px) {
+  .ios-shell { display: flex; min-height: 100dvh; }
+  .ios-sidebar { display: block; position: sticky; top: 0; height: 100dvh; width: 256px; flex-shrink: 0; padding: 8px; }
+  .ios-sidebar > div { display: flex; flex-direction: column; height: 100%; padding: 12px; border-radius: 18px; }
+  .ios-sidebar nav a { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .ios-sidebar nav a:hover { background: color-mix(in srgb, var(--fill) 60%, transparent); }
+  .ios-sidebar nav a[aria-current="page"] { background: var(--fill); font-weight: 600; }
+}
+
+/* Esqueleto e vazio */
+.ios-skeleton { border-radius: 12px; background: var(--surface-2); animation: ios-pulse 1.6s ease-in-out infinite; }
+@keyframes ios-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .ios-skeleton, .ios-sheet, .ios-sheet-backdrop { animation: none; } }
+.ios-empty { background: var(--surface); border-radius: var(--radius-card); padding: 32px 16px; text-align: center; font-size: 15px; color: var(--muted); }

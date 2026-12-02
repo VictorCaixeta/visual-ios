@@ -1,0 +1,60 @@
+/* visual-ios — Tailwind v4.
+   Uso: no CSS principal (o que tem @import "tailwindcss"), cole o conteúdo de tokens.css e depois este arquivo.
+   Classes disponíveis: bg-bg, bg-surface, bg-surface-2, text-ink, text-ink-2, text-muted, border-line,
+   text-accent, bg-accent-fill, text-accent-ink, text-good/bg-good-bg, text-warn/bg-warn-bg, text-bad/bg-bad-bg,
+   bg-fill, bg-selected, font-rounded, press, glass, btn-primary, btn-tinted, field. */
+
+/* Modo escuro pelo atributo data-theme (além do automático do aparelho). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-fill: var(--fill);
+  --color-selected: var(--selected);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter Variable", system-ui, sans-serif;
+}
+
+/* Toque: o elemento "afunda" de leve, como no iOS. */
+@utility press {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+}
+
+@layer components {
+  /* Vidro: barras e painéis que deixam ver o conteúdo por trás, desfocado. */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+  .btn-primary {
+    @apply press rounded-full bg-accent-fill px-5 py-3 font-semibold text-accent-ink disabled:opacity-40;
+  }
+  .btn-tinted {
+    @apply press rounded-full bg-accent/12 px-5 py-3 font-semibold text-accent disabled:opacity-40;
+  }
+  .field {
+    @apply w-full rounded-xl bg-fill px-4 py-3 text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-accent/40;
+  }
+}
