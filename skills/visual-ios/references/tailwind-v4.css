@@ -4,7 +4,8 @@
    text-accent, bg-accent-fill, text-accent-ink, text-good/bg-good-bg, text-warn/bg-warn-bg, text-bad/bg-bad-bg,
    bg-fill, bg-selected, font-rounded, press, glass, btn-primary, btn-tinted, field. */
 
-/* Modo escuro pelo atributo data-theme (além do automático do aparelho). */
+/* Modo escuro pelo atributo data-theme (além do automático do aparelho).
+   Se o app já troca o tema por outro atributo (data-color-scheme, class="dark"…), use o dele aqui e em tokens.css. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {

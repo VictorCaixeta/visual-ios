@@ -1,5 +1,7 @@
 /* visual-ios — tokens de cor e base (CSS puro; funciona com ou sem Tailwind).
-   Tema: segue o aparelho; force com <html data-theme="light|dark">. */
+   Tema: segue o aparelho; force com <html data-theme="light|dark">.
+   App que já usa outro atributo de tema: troque data-theme pelo dele (ver sistema-existente.md).
+   Cor da marca: substitua --accent/--accent-fill nos dois temas e confira o contraste (sistema-existente.md, item 4). */
 
 :root {
   color-scheme: light;
