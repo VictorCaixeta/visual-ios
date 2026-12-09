@@ -40,6 +40,7 @@ O agente descobre sozinho se o projeto usa Tailwind v4, v3 ou CSS puro e usa os 
 | `references/componentes.css` | Componentes em CSS puro (prefixo `ios-`) |
 | `references/componentes-tailwind.tsx` | Componentes React + Tailwind prontos para copiar |
 | `references/componentes-css.tsx` | Os mesmos componentes em React + CSS puro |
+| `references/sistema-existente.md` | App que já tem cores/classes próprias: medir com grep, mapear tokens, codemod, cor da marca, prints logados |
 | `references/checklist.md` | Conferência final: visual, celular, modo escuro, acessibilidade, prints |
 
 Componentes: `Card`, `BigNumber`, `LargeTitle`, `Button`, `IconButton`, `Field`, `Segmented`, `GroupedList`, `Badge`, `ProgressBar`, `Skeleton`, `EmptyState`, `Sheet` e `AppShell` (barra lateral + barra de abas). Só React, sem outras dependências.
