@@ -28,7 +28,8 @@ Os arquivos `.tsx` são componentes prontos (só React, sem outras dependências
 3. **Superfícies** — cartões brancos (claro) / cinza-escuro (escuro) sobre fundo cinza, **cantos 22px**, sem borda e sem sombra. Agrupe conteúdo em cartões; não empilhe cartão dentro de cartão.
 4. **Componentes** — na ordem: botões → campos → seletor segmentado → listas agrupadas → sheet (no lugar de modais) → título grande → navegação (barra de abas flutuante no celular, barra lateral de vidro no computador).
 5. **Estados** — esqueleto de carregamento no lugar de spinner, estado vazio com uma frase, erro com texto claro perto do campo, toque com `press`.
-6. **Revisão** — rode o checklist (`references/checklist.md`), tire os prints de depois, compare lado a lado e mostre para a pessoa.
+6. **Nível 2 (opcional)** — só se a pessoa pedir "vidro de verdade"/Liquid Glass e o app for React 19 + Tailwind v4: troque até 3 elementos de destaque (barra de abas, seletor segmentado, um cartão sobre imagem) pelo Liquid Glass com refração. Siga `references/liquid-glass.md`; o vidro CSS continua sendo o padrão.
+7. **Revisão** — rode o checklist (`references/checklist.md`), tire os prints de depois, compare lado a lado e mostre para a pessoa.
 
 ## Regras do estilo
 - **Cores com função, não decoração.** Azul (ou a cor da marca, se o app tiver uma — ela entra no lugar do azul em `accent`/`accent-fill`, depois de conferir o contraste) só para ação/seleção. Números, títulos e ícones de cabeçalho ficam em `ink`; item selecionado na barra lateral pode ser cinza (`fill`) em vez de cor; verde = bom/positivo; laranja = atenção; vermelho = erro/negativo. Nada de gradiente, brilho, sombra colorida ou texto em gradiente.

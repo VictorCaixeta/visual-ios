@@ -37,6 +37,7 @@ O agente descobre sozinho se o projeto usa Tailwind v4, v3 ou CSS puro e usa os 
 | `references/tokens.css` | Cores claro/escuro (com `data-theme`), fontes e base — CSS puro, serve para qualquer stack |
 | `references/tailwind-v4.css` | Integração com Tailwind v4 (`@theme`, `press`, `glass`, botões, campo) |
 | `references/tailwind-v3.md` | Integração com Tailwind v3 (`tailwind.config.js`) |
+| `references/liquid-glass.md` | **Opcional:** quando e onde trocar o vidro CSS pelo Liquid Glass de verdade (refração em WebGL, [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass)), com limites de uso, contraste e performance |
 | `references/componentes.css` | Componentes em CSS puro (prefixo `ios-`) |
 | `references/componentes-tailwind.tsx` | Componentes React + Tailwind prontos para copiar |
 | `references/componentes-css.tsx` | Os mesmos componentes em React + CSS puro |
