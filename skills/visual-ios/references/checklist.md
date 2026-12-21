@@ -35,6 +35,12 @@
 - [ ] Botões só com ícone têm `aria-label`; barras de progresso e regiões com rolagem têm nome.
 - [ ] `prefers-reduced-motion` respeitado.
 
+## Liquid Glass (só se aplicado — ver `liquid-glass.md`)
+- [ ] No máximo 3 vidros WebGL visíveis ao mesmo tempo, só em elementos de destaque.
+- [ ] Leitura conferida no olho com conteúdo "barulhento" passando por baixo, no claro e no escuro.
+- [ ] Rolagem sem engasgo com CPU 4x mais lenta (DevTools).
+- [ ] Arquivos de `components/liquid-glass/` intactos (instalados, não reescritos).
+
 ## Prova
 - [ ] Prints antes × depois: celular e computador, claro e escuro, das telas principais **com o app logado**.
 - [ ] Testes existentes (unitários e de ponta a ponta) passando sem alteração.
